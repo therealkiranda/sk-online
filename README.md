@@ -1,64 +1,24 @@
-# SK Online — Customer Demonstration Store
+# SK Online — Customer Demo Store
 
-A mobile-first SK Online storefront based on the approved visual mockup. It includes a product page for Meta Facebook Ads Credit ($20 USD), a simulated PayPal-style checkout, customer order lookup, a simulated PayPal checkout, and a customer-facing payment confirmation page.
+Mobile-first Vite + React storefront for a $20 Meta Facebook Ads Credit product demonstration.
 
-## Demo-only behaviour
+## Demo-only checkout
+- PayPal is simulated; no payment is requested and no money is charged.
+- The demo confirmation says **Payment successful (demo)** and creates an order with **Pending** fulfillment status.
+- Orders are stored in the current browser's localStorage only; they are not shared across devices or browsers.
+- No advertising credit is delivered by this demo.
 
-- No PayPal SDK, API credentials, payment request, or real charge is used.
-- Submitting checkout displays **Payment successful** (demo) and creates a customer order confirmation.
-- Every new order starts with **Payment: Successful · Demo** and **Order: Pending**.
-- Customers can track an order using the order number or checkout email.
-- Orders are saved in the current browser's `localStorage`. They are not shared between browsers/devices and are not stored on a server.
-- No Meta/Facebook advertising credit is delivered by this demonstration.
-
-Do not use this demo to accept real customer payments or store real customer information.
-
-## Run locally
-
-Requirements: Node.js 20 or newer.
+## Local setup
+Requires Node.js 20+.
 
 ```bash
-chmod +x scripts/setup.sh
-./scripts/setup.sh
+chmod +x install.sh
+./install.sh
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173`).
+## Vercel
+Import this repository into Vercel. Select **Vite**, use `npm run build` and output directory `dist`. `vercel.json` includes SPA rewrites.
 
-## Build
-
-```bash
-npm run build
-npm run preview
-```
-
-## Deploy to Vercel
-
-1. Push this project to a GitHub repository.
-2. Import the repository in Vercel.
-3. Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
-4. Deploy. `vercel.json` includes SPA routing rewrites.
-
-Or use the included script after authenticating with Vercel CLI:
-
-```bash
-chmod +x scripts/deploy-vercel.sh
-./scripts/deploy-vercel.sh
-```
-
-## Demo pages
-
-- Storefront: `/` (or `#/`)
-- Payment success and order confirmation: `/#/success` (shown after demo checkout)
-- Track order: `/#/track`
-
-## GitHub quick start
-
-```bash
-git init
-git add .
-git commit -m "Initial SK Online demo storefront"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/sk-online-demo.git
-git push -u origin main
-```
+## Important
+This is a visual/customer-flow demonstration, not a production payment or order-management system. Do not collect real customer data or represent demo payments as actual transactions.
